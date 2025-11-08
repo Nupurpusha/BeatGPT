@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeatGPT - Personalized Study Playlists</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family: Inter, sans-serif; background:#fff; color:#1d2b2c; position:relative; overflow-x:hidden; }
+
+    /* 🔥 Animated Lo-fi Background */
+    .bg-video {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      object-fit:cover;
+      opacity:0.22;
+      z-index:-1;
+      filter: blur(8px) saturate(1.2);
+    }
+
+    header { display:flex; justify-content:space-between; align-items:center; padding:25px 8%; position:sticky; top:0; background:white; z-index:10; }
+    header a { text-decoration:none; color:#1d2b2c; margin:0 18px; font-weight:500; }
+    .btn-outline { padding:10px 20px; border:2px solid #1d2b2c; border-radius:30px; }
+
+    .hero { text-align:center; padding:120px 10% 80px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size:58px; margin-bottom:18px; }
+    .hero p { font-size:18px; max-width:620px; margin:0 auto 40px; color:#5b6d6e; }
+    .btn-main { display:inline-block; background:#e54a6c; color:#fff; padding:14px 32px; border-radius:32px; text-decoration:none; font-weight:600; }
+
+    .section { padding:100px 10%; background:#f8efe3; }
+    .section h2 { font-family:'Playfair Display', serif; font-size:40px; margin-bottom:20px; }
+
+    .form-box { background:#fff; padding:40px; border-radius:14px; box-shadow:0 4px 14px rgba(0,0,0,0.08); max-width:450px; margin:auto; }
+    select { width:100%; padding:12px; margin:12px 0; border-radius:10px; border:1px solid #ccc; }
+
+    #spotify-frame { margin-top:25px; text-align:center; }
+    iframe { border-radius:14px; }
+
+    .offerings { background:#fff; padding:100px 10%; }
+    .offerings h2 { font-family:'Playfair Display', serif; font-size:40px; margin-bottom:20px; text-align:center; }
+    .offer-grid { display:flex; justify-content:center; gap:30px; margin-top:40px; flex-wrap:wrap; }
+    .offer-item { background:#f8efe3; padding:25px; border-radius:14px; width:260px; text-align:center; }
+
+    footer { text-align:center; padding:40px; background:#fff; color:#777; font-size:14px; }
+  </style>
+</head>
+<body>
+
+  <!-- 🌈 LO-FI BACKGROUND VIDEO -->
+  <video autoplay loop muted class="bg-video">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-pink-and-blue-colorful-liquid-36849-large.mp4" type="video/mp4">
+  </video>
+
+  <header>
+    <div class="logo" style="font-weight:700; font-size:22px;">BeatGPT</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#predict">Generate Playlist</a>
+      <a href="#offerings">Offerings</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#predict" class="btn-outline">Get Started</a>
+  </header>
+
+  <section class="hero" id="home">
+    <p style="letter-spacing:1px; font-size:14px; text-transform:uppercase;">Elevate Your Focus</p>
+    <h1>Personalized Study Playlists for Students</h1>
+    <p>BeatGPT uses machine learning to generate music genres that improve your focus.</p>
+    <a href="#predict" class="btn-main">Try Now</a>
+  </section>
+
+  <section class="section" id="predict">
+    <h2>Generate Your Playlist</h2>
+    <div class="form-box">
+      <label>Mood</label>
+      <select id="mood">
+        <option>Happy</option><option>Tired</option><option>Stressed</option><option>Focused</option><option>Bored</option>
+      </select>
+
+      <label>Subject</label>
+      <select id="subject">
+        <option>Math</option><option>Science</option><option>Coding</option><option>Literature</option><option>Art</option>
+      </select>
+
+      <button class="btn-main" onclick="getPlaylist()">Generate Playlist</button>
+      <p id="result" style="font-weight:600; margin-top:20px;"></p>
+
+      <div id="spotify-frame"></div>
+    </div>
+  </section>
+
+  <section class="offerings" id="offerings">
+    <h2>What BeatGPT Offers</h2>
+    <p style="max-width:600px; margin:auto; color:#5b6d6e; text-align:center;">
+      BeatGPT analyzes your mindset and study subject to suggest music that boosts focus.
+    </p>
+    <div class="offer-grid">
+      <div class="offer-item"><h3>🎧 Smart Music Picks</h3><p>Personalized genres.</p></div>
+      <div class="offer-item"><h3>📚 Study Boost</h3><p>Improve memory & focus.</p></div>
+      <div class="offer-item"><h3>⚡ Instant</h3><p>No login required.</p></div>
+    </div>
+  </section>
+
+  <footer id="contact">© 2025 BeatGPT. All Rights Reserved.</footer>
+
+<script>
+  const playlists = {
+    "Lo-fi": "https://open.spotify.com/embed/playlist/3WYw7osvu4xRRr9jwELyhl",
+    "Classical": "https://open.spotify.com/embed/playlist/37i9dQZF1DWWEJlAGA9gs0",
+    "Instrumental": "https://open.spotify.com/embed/playlist/37i9dQZF1DX3Ogo9pFvBkY",
+    "Jazz": "https://open.spotify.com/embed/playlist/37i9dQZF1DXbITWG1ZJKYt",
+    "Upbeat": "https://open.spotify.com/embed/playlist/37i9dQZF1DX2sUQwD7tbmL"
+  };
+
+  function getPlaylist() {
+    const mood = document.getElementById("mood").value;
+    const subject = document.getElementById("subject").value;
+
+    fetch("/predict", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ mood, subject })
+    })
+    .then(res => res.json())
+    .then(data => {
+      const genre = data.playlist;
+      document.getElementById("result").innerText = "🎧 Recommended Genre: " + genre;
+
+      document.getElementById("spotify-frame").innerHTML = `
+        <iframe src="${playlists[genre]}" width="100%" height="380" allow="autoplay; encrypted-media"></iframe>
+      `;
+    });
+  }
+</script>
+
+</body>
+</html>

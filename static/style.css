@@ -1,0 +1,107 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0b1b2b, #17384a);
+    color: #fff;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 60px;
+    position: fixed;
+    width: 100%;
+    backdrop-filter: blur(12px);
+}
+
+nav .logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* HERO SECTION */
+.hero {
+    margin-top: 120px;
+    display: flex;
+    justify-content: space-between;
+    padding: 60px;
+    align-items: center;
+}
+
+.text h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.gradient {
+    background: linear-gradient(to right, #33a4ff, #cf47ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.btn {
+    margin-top: 20px;
+    display: inline-block;
+    background: linear-gradient(to right, #ff5196, #ff784e);
+    padding: 12px 26px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    gap: 10px;
+}
+
+.album-grid img {
+    width: 120px;
+    height: 170px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* FORM CARD (Glass Effect) */
+.form-card {
+    margin: 70px auto;
+    width: 450px;
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 18px;
+    backdrop-filter: blur(15px);
+    text-align: center;
+}
+
+.form-card select, .form-card button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+}
+
+.form-card button {
+    background: linear-gradient(to right, #ff71c6, #ff9e5b);
+    color: #000;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.result {
+    margin-top: 20px;
+}
